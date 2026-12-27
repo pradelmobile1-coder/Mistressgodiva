@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b080d" />
+  <title>Admin · Mistressgodiva</title>
+  <style>
+    :root {
+      --bg: #0b080d;
+      --panel: rgba(25, 19, 28, 0.94);
+      --panel-2: rgba(16, 12, 19, 0.96);
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #f8f2ea;
+      --muted: #a99daa;
+      --gold: #d8b56d;
+      --gold-light: #f0d28e;
+      --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(112, 54, 117, 0.18), transparent 32rem),
+        radial-gradient(circle at 95% 30%, rgba(181, 132, 62, 0.10), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+    .ambient {
+      position: fixed;
+      width: 24rem;
+      height: 24rem;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.11;
+      pointer-events: none;
+    }
+    .ambient-one { background: #8d4b96; top: -10rem; left: -10rem; }
+    .ambient-two { background: #b98a3e; right: -12rem; bottom: -8rem; }
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(calc(100% - 28px), 1100px);
+      margin: 0 auto;
+      padding: 24px 0 44px;
+    }
+    .card {
+      background: linear-gradient(145deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+    }
+    .login-card {
+      max-width: 430px;
+      margin: 9vh auto 0;
+      padding: 32px;
+      text-align: center;
+    }
+    .brand-mark, .footer-mark {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 16px;
+      border: 1px solid rgba(216, 181, 109, 0.4);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.08em;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--gold);
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 8px; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+    h2 { margin-bottom: 0; font-size: 1.08rem; }
+    h3 { margin-bottom: 0; font-size: 0.95rem; }
+    .login-card > p:not(.eyebrow) { color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
+    form { margin-top: 20px; }
+    label { display: grid; gap: 6px; color: var(--muted); font-size: 0.74rem; font-weight: 650; }
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px;
+      background: rgba(8, 5, 11, 0.55);
+      color: var(--text);
+      font-size: 0.86rem;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+    input:focus { border-color: rgba(216, 181, 109, 0.55); background: rgba(8, 5, 11, 0.75); }
+    input::placeholder { color: #6f6471; }
+    input[type="file"] { padding: 9px; color: var(--muted); font-size: 0.74rem; }
+    input[type="file"]::file-selector-button {
+      margin-right: 10px;
+      padding: 7px 10px;
+      border: 1px solid rgba(216, 181, 109, 0.25);
+      border-radius: 8px;
+      background: rgba(216, 181, 109, 0.08);
+      color: var(--gold-light);
+      cursor: pointer;
+    }
+    button, .button-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 15px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-size: 0.82rem;
+      font-weight: 750;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 160ms ease, filter 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+    button:hover, .button-link:hover { transform: translateY(-1px); }
+    button:disabled { opacity: 0.55; cursor: wait; transform: none; }
+    .primary {
+      background: linear-gradient(135deg, #e7c77e, #b98a3e);
+      color: #1b1208;
+      box-shadow: 0 10px 26px rgba(185, 138, 62, 0.16);
+    }
+    .primary:hover { filter: brightness(1.07); }
+    .secondary {
+      border-color: rgba(216, 181, 109, 0.28);
+      background: rgba(216, 181, 109, 0.07);
+      color: var(--gold-light);
+    }
+    .secondary:hover { background: rgba(216, 181, 109, 0.12); }
+    .ghost {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text);
+    }
+    .ghost:hover { background: rgba(255, 255, 255, 0.07); }
+    .error { min-height: 1.2em; margin: 10px 0 0; color: var(--danger); font-size: 0.78rem; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.55rem; }
+    .top-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .notice {
+      margin-bottom: 16px;
+      padding: 12px 15px;
+      border: 1px solid rgba(216, 181, 109, 0.18);
+      border-radius: 13px;
+      background: rgba(216, 181, 109, 0.055);
+      color: #d8c8a8;
+      font-size: 0.78rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .panel { padding: 22px; }
+    .full { grid-column: 1 / -1; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 0; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .hint { color: var(--muted); font-size: 0.72rem; line-height: 1.5; }
+    .image-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .image-slot {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .thumb {
+      height: 170px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #151016;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .slot-copy strong, .slot-copy small { display: block; }
+    .slot-copy strong { font-size: 0.86rem; }
+    .slot-copy small { margin-top: 4px; overflow: hidden; color: var(--muted); font-size: 0.72rem; text-overflow: ellipsis; white-space: nowrap; }
+    .gallery-admin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 12px; }
+    .gallery-admin { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #151016;
+    }
+    .gallery-card > img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .gallery-card-info { padding: 8px 9px; }
+    .gallery-card-info small { display: block; overflow: hidden; color: var(--muted); font-size: 0.68rem; text-overflow: ellipsis; white-space: nowrap; }
+    .delete-button {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.68);
+      color: var(--danger);
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    .gallery-empty {
+      grid-column: 1 / -1;
+      padding: 24px;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    #galleryFiles { margin-bottom: 10px; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 60;
+      max-width: min(90vw, 460px);
+      padding: 11px 16px;
+      border: 1px solid rgba(216, 181, 109, 0.25);
+      border-radius: 999px;
+      background: #21182a;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 14px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.error { border-color: rgba(255, 154, 154, 0.35); color: var(--danger); }
+    @media (max-width: 760px) {
+      .shell { padding-top: 16px; }
+      .login-card { margin-top: 5vh; padding: 25px; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .grid, .form-grid, .image-admin-grid { grid-template-columns: 1fr; }
+      .full, .form-grid .full { grid-column: auto; }
+      .panel { padding: 18px; }
+      .thumb { height: 210px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main class="shell">
+    <section id="loginView" class="login-card card">
+      <div class="brand-mark" aria-hidden="true">MG</div>
+      <p class="eyebrow">ADMIN DASHBOARD</p>
+      <h1>Site control</h1>
+      <p>Sign in to manage photos, prices, social links and Telegram payment details.</p>
+      <form id="loginForm">
+        <label for="password">Admin password</label>
+        <input id="password" type="password" required autocomplete="current-password" placeholder="Enter password" />
+        <button class="primary" id="loginButton" type="submit" style="width:100%;margin-top:14px">Sign in</button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <div id="dashboardView" hidden>
+      <header class="topbar card">
+        <div>
+          <p class="eyebrow">MISTRESSGODIVA</p>
+          <h1>Admin dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <a class="button-link ghost" href="/" target="_blank" rel="noopener">View site</a>
+          <button class="ghost" id="logoutButton" type="button">Log out</button>
+        </div>
+      </header>
+      <div class="notice">Changes save to the live site immediately. Uploaded images are stored in the site library.</div>
+
+      <div class="grid">
+        <section class="card panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">GENERAL</p><h2>Site settings</h2></div>
+          </div>
+          <form id="siteForm" class="form-grid">
+            <label>Site name<input id="siteName" required maxlength="60" /></label>
+            <label>Profile handle<input id="handle" required maxlength="60" /></label>
+            <label class="full">Tagline<input id="tagline" required maxlength="180" /></label>
+            <button class="primary full" type="submit">Save site settings</button>
+          </form>
+        </section>
+
+        <section class="card panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">PAYMENT</p><h2>Prices &amp; Telegram</h2></div>
+          </div>
+          <form id="paymentForm" class="form-grid">
+            <label>Payment button label<input id="paymentLabel" required maxlength="40" /></label>
+            <label>Telegram handle<input id="telegramHandle" required maxlength="40" /></label>
+            <label class="full">Telegram payment link<input id="telegramUrl" type="url" required maxlength="500" /></label>
+            <label>One-time nude price<input id="oneTimePrice" required maxlength="20" /></label>
+            <label>Live minimum price<input id="livePrice" required maxlength="20" /></label>
+            <label class="full">Live price note<input id="liveNote" required maxlength="80" /></label>
+            <label>Mistress tribute price<input id="tributePrice" required maxlength="20" /></label>
+            <label>Video call price<input id="videoCallPrice" required maxlength="20" /></label>
+            <button class="primary full" type="submit">Save payment settings</button>
+          </form>
+        </section>
+
+        <section class="card panel full">
+          <div class="panel-head">
+            <div><p class="eyebrow">SOCIALS</p><h2>Social links</h2></div>
+          </div>
+          <form id="socialForm" class="form-grid">
+            <label>Discord 1 label<input id="discord1Label" required maxlength="60" /></label>
+            <label>Discord 1 URL<input id="discord1Url" type="url" required maxlength="500" /></label>
+            <label>Discord 2 label<input id="discord2Label" required maxlength="60" /></label>
+            <label>Discord 2 URL<input id="discord2Url" type="url" required maxlength="500" /></label>
+            <label>X URL<input id="xUrl" type="url" required maxlength="500" /></label>
+            <label>Facebook URL<input id="facebookUrl" type="url" required maxlength="500" /></label>
+            <button class="primary full" type="submit">Save social links</button>
+          </form>
+        </section>
+
+        <section class="card panel full">
+          <div class="panel-head">
+            <div><p class="eyebrow">MEDIA</p><h2>Site images</h2></div>
+            <span class="hint">JPEG, PNG or WebP · max 5 MB</span>
+          </div>
+          <div class="image-admin-grid">
+            <div class="image-slot">
+              <div class="thumb"><img id="coverPreview" alt="Current cover" /></div>
+              <div class="slot-copy"><strong>Cover photo</strong><small id="coverName">No cover</small></div>
+              <input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp" />
+              <button id="uploadCover" class="secondary" type="button">Upload / replace cover</button>
+              <button id="removeCover" class="ghost" type="button">Remove cover</button>
+            </div>
+            <div class="image-slot">
+              <div class="thumb"><img id="avatarPreview" alt="Current avatar" /></div>
+              <div class="slot-copy"><strong>Profile avatar</strong><small id="avatarName">No avatar</small></div>
+              <input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" />
+              <button id="uploadAvatar" class="secondary" type="button">Upload / replace avatar</button>
+              <button id="removeAvatar" class="ghost" type="button">Remove avatar</button>
+            </div>
+          </div>
+          <div class="gallery-admin-head">
+            <h3>Gallery</h3>
+            <span id="galleryCount" class="hint">0 photos</span>
+          </div>
+          <div id="galleryAdmin" class="gallery-admin"></div>
+          <input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+          <button id="uploadGallery" class="primary" type="button">Upload gallery photos</button>
+          <p class="hint" style="margin:12px 0 0">Gallery supports up to 12 photos. Removing a photo deletes it from the site library.</p>
+        </section>
+
+        <section class="card panel full">
+          <div class="panel-head">
+            <div><p class="eyebrow">SECURITY</p><h2>Change admin password</h2></div>
+          </div>
+          <form id="passwordForm" class="form-grid">
+            <label>Current password<input id="currentPassword" type="password" required autocomplete="current-password" /></label>
+            <label>New password<input id="newPassword" type="password" required minlength="8" autocomplete="new-password" /></label>
+            <button class="secondary full" type="submit">Change password</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fieldIds = [
+      'siteName', 'handle', 'tagline', 'paymentLabel', 'telegramHandle', 'telegramUrl',
+      'oneTimePrice', 'livePrice', 'liveNote', 'tributePrice', 'videoCallPrice',
+      'discord1Url', 'discord1Label', 'discord2Url', 'discord2Label', 'xUrl', 'facebookUrl'
+    ];
+    let toastTimer;
+    let currentState = null;
+
+    function showToast(message, isError = false) {
+      const toast = $('toast');
+      toast.textContent = message;
+      toast.classList.toggle('error', isError);
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    async function api(path, options = {}) {
+      const config = { credentials: 'same-origin', ...options };
+      if (config.body && typeof config.body !== 'string') {
+        config.headers = { 'Content-Type': 'application/json', ...(config.headers || {}) };
+        config.body = JSON.stringify(config.body);
+      }
+      const response = await fetch(path, config);
+      let data = {};
+      try { data = await response.json(); } catch (error) { /* empty response */ }
+      if (response.status === 401 && !['/api/login', '/api/session'].includes(path)) {
+        showLogin('Please sign in again.');
+        throw new Error('Authentication required');
+      }
+      if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+      return data;
+    }
+
+    function showLogin(message = '') {
+      $('dashboardView').hidden = true;
+      $('loginView').hidden = false;
+      $('loginError').textContent = message;
+      $('password').value = '';
+    }
+
+    function showDashboard() {
+      $('loginView').hidden = true;
+      $('dashboardView').hidden = false;
+    }
+
+    function populateSettings(settings) {
+      fieldIds.forEach((id) => { $(id).value = settings[id] ?? ''; });
+    }
+
+    function settingsFromForms() {
+      const settings = {};
+      fieldIds.forEach((id) => { settings[id] = $(id).value; });
+      return settings;
+    }
+
+    function setPreview(element, image) {
+      if (image && image.url) {
+        element.src = image.url;
+        element.style.visibility = 'visible';
+      } else {
+        element.removeAttribute('src');
+        element.style.visibility = 'hidden';
+      }
+    }
+
+    function renderImages(images) {
+      setPreview($('coverPreview'), images.cover);
+      setPreview($('avatarPreview'), images.avatar);
+      $('coverName').textContent = images.cover ? images.cover.name : 'No cover';
+      $('avatarName').textContent = images.avatar ? images.avatar.name : 'No avatar';
+
+      const gallery = images.gallery || [];
+      $('galleryCount').textContent = `${gallery.length} photo${gallery.length === 1 ? '' : 's'}`;
+      $('galleryAdmin').replaceChildren();
+      if (!gallery.length) {
+        const empty = document.createElement('div');
+        empty.className = 'gallery-empty';
+        empty.textContent = 'No gallery photos yet.';
+        $('galleryAdmin').appendChild(empty);
+        return;
+      }
+      gallery.forEach((image) => {
+        const card = document.createElement('div');
+        card.className = 'gallery-card';
+        const img = document.createElement('img');
+        img.src = image.url;
+        img.alt = image.name;
+        img.loading = 'lazy';
+        const info = document.createElement('div');
+        info.className = 'gallery-card-info';
+        const name = document.createElement('small');
+        name.textContent = image.name;
+        info.appendChild(name);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'delete-button';
+        remove.textContent = '×';
+        remove.title = 'Remove photo';
+        remove.setAttribute('aria-label', `Remove ${image.name}`);
+        remove.addEventListener('click', () => deleteImage(image.id));
+        card.append(img, info, remove);
+        $('galleryAdmin').appendChild(card);
+      });
+    }
+
+    async function loadState() {
+      const state = await api('/api/state');
+      currentState = state;
+      populateSettings(state.settings);
+      renderImages(state.images);
+    }
+
+    async function saveSettings() {
+      try {
+        await api('/api/settings', { method: 'POST', body: settingsFromForms() });
+        showToast('Settings saved to the live site.');
+      } catch (error) {
+        showToast(error.message, true);
+      }
+    }
+
+    ['siteForm', 'paymentForm', 'socialForm'].forEach((id) => {
+      $(id).addEventListener('submit', (event) => {
+        event.preventDefault();
+        saveSettings();
+      });
+    });
+
+    $('loginForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      $('loginError').textContent = '';
+      $('loginButton').disabled = true;
+      try {
+        await api('/api/login', { method: 'POST', body: { password: $('password').value } });
+        await loadState();
+        showDashboard();
+      } catch (error) {
+        $('loginError').textContent = error.message;
+      } finally {
+        $('loginButton').disabled = false;
+      }
+    });
+
+    $('logoutButton').addEventListener('click', async () => {
+      try { await api('/api/logout', { method: 'POST' }); } catch (error) { /* already logged out */ }
+      showLogin('Signed out.');
+    });
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = () => reject(new Error(`Could not read ${file.name}`));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadFiles(kind, files) {
+      if (!files.length) throw new Error('Choose an image first.');
+      for (const file of Array.from(files)) {
+        if (file.size > 5 * 1024 * 1024) throw new Error(`${file.name} is larger than 5 MB`);
+        const data = await readFileAsBase64(file);
+        await api('/api/upload', { method: 'POST', body: { kind, name: file.name, data } });
+      }
+      await loadState();
+      showToast(`${files.length} image${files.length === 1 ? '' : 's'} uploaded.`);
+    }
+
+    async function handleUpload(kind, inputId) {
+      try {
+        await uploadFiles(kind, $(inputId).files);
+        $(inputId).value = '';
+      } catch (error) {
+        showToast(error.message, true);
+      }
+    }
+
+    $('uploadCover').addEventListener('click', () => handleUpload('cover', 'coverFile'));
+    $('uploadAvatar').addEventListener('click', () => handleUpload('avatar', 'avatarFile'));
+    $('uploadGallery').addEventListener('click', () => handleUpload('gallery', 'galleryFiles'));
+    $('removeCover').addEventListener('click', () => {
+      const image = currentState?.images?.cover;
+      if (image) deleteImage(image.id);
+      else showToast('No cover to remove.', true);
+    });
+    $('removeAvatar').addEventListener('click', () => {
+      const image = currentState?.images?.avatar;
+      if (image) deleteImage(image.id);
+      else showToast('No avatar to remove.', true);
+    });
+
+    async function deleteImage(id) {
+      if (!window.confirm('Remove this image from the site?')) return;
+      try {
+        await api('/api/delete', { method: 'POST', body: { id } });
+        await loadState();
+        showToast('Image removed from the site.');
+      } catch (error) {
+        showToast(error.message, true);
+      }
+    }
+
+    $('passwordForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      try {
+        const result = await api('/api/password', {
+          method: 'POST',
+          body: { currentPassword: $('currentPassword').value, newPassword: $('newPassword').value },
+        });
+        $('passwordForm').reset();
+        if (result.loggedOut) showLogin('Password changed. Please sign in with the new password.');
+        else showToast('Password changed.');
+      } catch (error) {
+        showToast(error.message, true);
+      }
+    });
+
+    async function init() {
+      try {
+        const session = await api('/api/session');
+        if (session.authenticated) {
+          await loadState();
+          showDashboard();
+        } else {
+          showLogin();
+        }
+      } catch (error) {
+        showLogin(error.message);
+      }
+    }
+
+    init();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a706f8fa49c7f4cb',t:'MTc5ODM2MDMyNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a706f8fa49c7f4cb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
